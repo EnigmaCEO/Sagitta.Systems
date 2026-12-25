@@ -6,7 +6,7 @@
 //
 // Usage: npm run check:content
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { loadContent } from "./lib/content.mjs";
 
@@ -19,6 +19,12 @@ const fail = (message) => problems.push(message);
 // The content layer is loaded through scripts/lib/content.mjs, shared with the
 // Open Graph generator and its drift check so all three read the same values
 // the pages import.
+
+// This repository is public. Unfinished work lives elsewhere, and only finished
+// articles and images are added here. Compared without case, because a folder
+// that differs only by case is the same folder on some machines.
+if (readdirSync(ROOT).some((name) => name.toLowerCase() === "publishing"))
+  fail("publishing/ must not exist in this repository — it is public");
 
 // ── Rules ────────────────────────────────────────────────────────────────────
 
