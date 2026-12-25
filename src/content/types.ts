@@ -439,7 +439,9 @@ export type VideoClassification =
   | "Product Overview"
   | "Demonstration"
   | "Episode"
-  | "Presentation";
+  | "Presentation"
+  /** The narrated edition of a newsroom report. Its page is the report's. */
+  | "Report";
 
 /**
  * Whether the provider lists the video publicly.
@@ -677,9 +679,15 @@ export interface NewsroomBodyTable {
   /** Accessible name for the table. */
   caption: string;
   columns: string[];
+  /** Cells take the same inline bold and links as a paragraph. */
   rows: string[][];
   /** Zero-based columns whose values align on the right. */
   numericColumns?: number[];
+}
+
+export interface NewsroomBodyNumberedList {
+  kind: "numbered-list";
+  items: string[];
 }
 
 export interface NewsroomBodyNote {
@@ -689,13 +697,15 @@ export interface NewsroomBodyNote {
 
 /**
  * Article copy is usually prose, but evidence-led reports may also carry
- * section headings and data tables. Strings deliberately remain the common
+ * section headings, numbered lists, and data tables. Strings, table cells, list
+ * items, and notes accept `**bold**` and `[label](href)` — see inline.ts. Strings deliberately remain the common
  * case so ordinary newsroom records do not need ceremony.
  */
 export type NewsroomBodyBlock =
   | string
   | NewsroomBodyHeading
   | NewsroomBodyTable
+  | NewsroomBodyNumberedList
   | NewsroomBodyNote;
 
 export interface NewsroomEntry extends RecordBase {
@@ -752,15 +762,21 @@ export interface NewsroomEntry extends RecordBase {
    * can ship ahead of the first recorded publication without inventing one.
    */
   media?: NewsroomMedia;
+  /**
+   * A video record (videos.ts) played at the top of the article. It renders as
+   * a local poster that loads YouTube only when the reader presses play. This is
+   * the only way to put a YouTube video on an article.
+   */
+  videoId?: string;
   featured: boolean;
 }
 
 export interface NewsroomMedia {
   kind: "audio" | "video";
-  /** Native file in /public, or an approved embed URL. */
+  /** File in /public. A YouTube video is a `videoId`, never a media source. */
   src: string;
-  /** `embed` sources are rendered in an iframe; `native` uses the media element. */
-  delivery: "native" | "embed";
+  /** No embeds: an iframe in the page reaches a third party before a click. */
+  delivery: "native";
   /** Runtime as published by the source, e.g. "38 min". Never estimated. */
   duration?: string;
   /** Poster image for video. */

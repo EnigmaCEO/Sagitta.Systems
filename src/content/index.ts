@@ -20,6 +20,7 @@ export * from "./types";
 export * from "./site";
 export * from "./systems";
 export * from "./desks";
+export * from "./inline";
 export * from "./newsroom";
 export * from "./careers";
 export * from "./roadmap";

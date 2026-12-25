@@ -1,3 +1,4 @@
+import { inlineToPlainText } from "./inline";
 import type { MediaType, NewsroomBodyBlock, NewsroomEntry, Verification } from "./types";
 
 // Newsroom records.
@@ -1003,9 +1004,16 @@ export const publishedEntries = sortByDate(
 export function newsroomBodyText(body: NewsroomBodyBlock[]): string {
   return body
     .map((block) => {
-      if (typeof block === "string") return block.replace(/\*\*/g, "");
-      if (block.kind === "heading" || block.kind === "note") return block.text;
-      return [block.caption, block.columns.join(" | "), ...block.rows.map((row) => row.join(" | "))]
+      if (typeof block === "string") return inlineToPlainText(block);
+      if (block.kind === "heading") return block.text;
+      if (block.kind === "note") return inlineToPlainText(block.text);
+      if (block.kind === "numbered-list")
+        return block.items.map((item, i) => `${i + 1}. ${inlineToPlainText(item)}`).join("\n");
+      return [
+        block.caption,
+        block.columns.join(" | "),
+        ...block.rows.map((row) => row.map(inlineToPlainText).join(" | ")),
+      ]
         .filter(Boolean)
         .join("\n");
     })

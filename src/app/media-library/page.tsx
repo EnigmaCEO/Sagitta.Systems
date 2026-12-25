@@ -12,6 +12,7 @@ import {
   latestEntries,
   publicArtifacts,
   publicVideos,
+  videoPagePath,
   site,
 } from "@/content";
 import { buildMetadata } from "@/lib/metadata";
@@ -348,13 +349,13 @@ export default function MediaLibraryPage() {
           <SectionHeading
             eyebrow={`${publicVideos.length} ${publicVideos.length === 1 ? "video" : "videos"}`}
             title="Video"
-            description="Product video published by Sagitta, classified by what each recording is. Each opens on the system page that embeds it."
+            description="Product video published by Sagitta, classified by what each recording is. Each opens on the page that plays it."
           />
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {publicVideos.map((video) => (
               <li key={video.id} className="surface-card rounded-xl border overflow-hidden flex flex-col">
                 <Link
-                  href={`/systems/${video.systemSlug}#overview-video`}
+                  href={videoPagePath(video)}
                   data-cta={`video:${video.id}`}
                   data-cta-type="demonstration"
                   className="block relative"
@@ -405,7 +406,7 @@ export default function MediaLibraryPage() {
                   </p>
 
                   <Link
-                    href={`/systems/${video.systemSlug}#overview-video`}
+                    href={videoPagePath(video)}
                     data-cta={`video:${video.id}:watch`}
                     data-cta-type="demonstration"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold mt-auto"

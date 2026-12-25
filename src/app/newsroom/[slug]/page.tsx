@@ -8,6 +8,7 @@ import MediaTypeBadge, { mediaTypeStyles } from "@/components/MediaTypeBadge";
 import PageHero from "@/components/PageHero";
 import SectionHeading, { Section } from "@/components/SectionHeading";
 import StoryCard from "@/components/StoryCard";
+import VideoFrame from "@/components/VideoFrame";
 import { ExternalArrow } from "@/components/icons";
 import {
   formatDateOrUndated,
@@ -16,7 +17,10 @@ import {
   getNewsroomEntry,
   getSystem,
   getSystemName,
+  getVideo,
+  isInlineHref,
   newsroomEntryPath,
+  parseInline,
   publishedEntries,
   relatedEntries,
   roadmapForSystem,
@@ -89,6 +93,7 @@ export default async function NewsroomEntryPage({ params }: Params) {
   // A record carrying a real video describes it as one. Null for every record
   // that is not a video, which is most of them.
   const video = videoObjectLd(entry);
+  const articleVideo = entry.videoId ? getVideo(entry.videoId) : undefined;
 
   return (
     <div className={familyClass(family)}>
@@ -148,9 +153,29 @@ export default async function NewsroomEntryPage({ params }: Params) {
           <article className="lg:col-span-2">
             {/* Verified media takes precedence over a still image. Renders
                 nothing at all when the record carries no media block. */}
-            {entry.media ? (
+            {articleVideo ? (
               <div className="mb-8">
-                <MediaPlayer media={entry.media} title={entry.title} />
+                <VideoFrame
+                  poster={articleVideo.poster.src}
+                  alt={articleVideo.poster.alt}
+                  title={articleVideo.title}
+                  href={articleVideo.sourceUrl}
+                  embedId={articleVideo.providerVideoId}
+                  duration={articleVideo.duration}
+                  cta={{
+                    id: `video:${articleVideo.id}:play`,
+                    type: "demonstration",
+                    availability: "available",
+                  }}
+                />
+                <p className="text-xs mt-3" style={{ color: "var(--text-tertiary)" }}>
+                  {articleVideo.duration} · Plays here. Nothing loads from YouTube until you press
+                  play.
+                </p>
+              </div>
+            ) : entry.media ? (
+              <div className="mb-8">
+                <MediaPlayer media={entry.media} />
               </div>
             ) : (
               entry.heroImage && (
@@ -368,6 +393,22 @@ function ArticleBody({ blocks, accent }: { blocks: NewsroomBodyBlock[]; accent: 
           return <ArticleTable key={`${index}-${block.caption}`} table={block} />;
         }
 
+        if (block.kind === "numbered-list") {
+          return (
+            <ol
+              key={`${index}-${block.items[0]?.slice(0, 40)}`}
+              className="list-decimal pl-6 mb-4 space-y-2 text-sm md:text-base leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              {block.items.map((item) => (
+                <li key={item}>
+                  <InlineText text={item} />
+                </li>
+              ))}
+            </ol>
+          );
+        }
+
         return (
           <p
             key={`${index}-${block.text.slice(0, 40)}`}
@@ -426,7 +467,7 @@ function ArticleTable({ table }: { table: NewsroomBodyTable }) {
                         borderColor: "var(--border)",
                       }}
                     >
-                      {cell}
+                      <InlineText text={cell} />
                     </Cell>
                   );
                 })}
@@ -439,15 +480,35 @@ function ArticleTable({ table }: { table: NewsroomBodyTable }) {
   );
 }
 
-/** Bold markers are the only inline syntax the editorial content model needs. */
+/** Bold and links, the only inline syntax the editorial content model has. */
 function InlineText({ text }: { text: string }) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={`${index}-${part}`} style={{ color: "var(--text-primary)" }}>
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      part
-    ),
-  );
+  return parseInline(text).map((token, index) => {
+    const key = `${index}-${token.text}`;
+    if (token.kind === "strong") {
+      return (
+        <strong key={key} style={{ color: "var(--text-primary)" }}>
+          {token.text}
+        </strong>
+      );
+    }
+    if (token.kind === "text" || !isInlineHref(token.href)) return token.text;
+
+    const linkProps = {
+      className: "underline underline-offset-2",
+      style: { color: "var(--family-accent)" },
+    };
+    if (token.href.startsWith("/")) {
+      return (
+        <Link key={key} href={token.href} {...linkProps}>
+          {token.text}
+        </Link>
+      );
+    }
+    return (
+      <a key={key} href={token.href} target="_blank" rel="noopener noreferrer" {...linkProps}>
+        {token.text}
+        <span className="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    );
+  });
 }

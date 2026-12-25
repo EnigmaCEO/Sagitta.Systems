@@ -473,6 +473,25 @@ function main() {
           `${where}: body is ${words} words — a published record carries its own treatment, not a pointer (minimum 120)`,
         );
     }
+    for (const block of entry.body ?? []) {
+      let texts = [];
+      if (typeof block === "string") texts = [block];
+      else if (block.kind === "table") texts = block.rows.flat();
+      else if (block.kind === "note") texts = [block.text];
+      else if (block.kind === "numbered-list") {
+        texts = block.items;
+        if (texts.length === 0) fail(`${where}: numbered list is empty`);
+      }
+      for (const text of texts)
+        for (const problem of content.inlineProblems(text)) fail(`${where}: ${problem}`);
+    }
+    if (entry.videoId) {
+      const video = content.getVideo(entry.videoId);
+      if (!video) fail(`${where}: references unknown video "${entry.videoId}"`);
+      else if (isLive(entry) && !isLive(video))
+        fail(`${where}: plays video "${entry.videoId}", which is not published`);
+      if (entry.media) fail(`${where}: carries both a video and a media block`);
+    }
     if (entry.externalUrl && !entry.externalLabel && entry.externalUrl.startsWith("http"))
       fail(`${where}: external destination has no action label`);
 
@@ -643,10 +662,12 @@ function main() {
     if (!media) continue;
     const where = `newsroom "${entry.slug}" media`;
     if (!["audio", "video"].includes(media.kind)) fail(`${where}: invalid kind "${media.kind}"`);
-    if (!["native", "embed"].includes(media.delivery))
-      fail(`${where}: invalid delivery "${media.delivery}"`);
+    if (media.delivery !== "native")
+      fail(`${where}: delivery must be "native" — a YouTube video is set with videoId`);
     if (!media.src) fail(`${where}: no source`);
-    if (media.delivery === "native") checkLocalAsset(media.src, where);
+    else if (!media.src.startsWith("/") || media.src.startsWith("//"))
+      fail(`${where}: source must be a file on this site`);
+    else checkLocalAsset(media.src, where);
     if (media.poster) checkLocalAsset(media.poster, `${where} poster`);
     if (isLive(entry) && entry.verification.status !== "verified")
       fail(`${where}: published media must be verified`);
@@ -873,7 +894,7 @@ function main() {
   // file, and it states whether the provider actually lists it — an unlisted
   // video is not discoverable, and nothing may present it as though it were.
   const { videos, publicVideos } = content;
-  const VIDEO_CLASSIFICATIONS = ["Product Overview", "Demonstration", "Episode", "Presentation"];
+  const VIDEO_CLASSIFICATIONS = ["Product Overview", "Demonstration", "Episode", "Presentation", "Report"];
   const VIDEO_LISTINGS = ["public", "unlisted"];
   const videoIds = new Set();
 

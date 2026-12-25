@@ -42,7 +42,7 @@ export const desks: EditorialDesk[] = [
     name: "Radar Report",
     summary: "Infrastructure monitoring reports across oracles, bridges, and liquidity pools.",
     systemSlug: "sagitta-radar",
-    cadence: "Daily brief, weekly report",
+    cadence: "Weekly report",
     format: "Report",
     state: "active",
   },

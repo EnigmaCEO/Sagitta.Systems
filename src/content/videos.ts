@@ -1,3 +1,4 @@
+import { newsroomEntryPath, publishedEntries } from "./newsroom";
 import type { VideoRecord } from "./types";
 
 // Published recordings, held once.
@@ -104,9 +105,20 @@ export function getVideo(id: string): VideoRecord | undefined {
   return videos.find((v) => v.id === id);
 }
 
-/** Published videos belonging to one system, in publication order, newest first. */
+/**
+ * The page that plays a video: the article carrying it, or its system page.
+ */
+export function videoPagePath(video: VideoRecord): string {
+  const entry = publishedEntries.find((e) => e.videoId === video.id);
+  return entry ? newsroomEntryPath(entry) : `/systems/${video.systemSlug}#overview-video`;
+}
+
+/**
+ * Published product videos belonging to one system, newest first. Report videos
+ * are left out: a weekly edition would otherwise replace the system's overview.
+ */
 export function videosForSystem(slug: string): VideoRecord[] {
   return publicVideos
-    .filter((v) => v.systemSlug === slug)
+    .filter((v) => v.systemSlug === slug && v.classification !== "Report")
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 }

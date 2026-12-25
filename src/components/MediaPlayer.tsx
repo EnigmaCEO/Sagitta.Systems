@@ -7,18 +7,17 @@ import type { NewsroomMedia } from "@/content/types";
  * These render *only* from a record's verified `media` block. Sagitta has no
  * published recording yet, so today they render nothing anywhere — which is the
  * point: the capability ships without a fabricated episode to demonstrate it.
- * The content validator checks that any populated block points at a real file
- * or an approved embed.
+ * The content validator checks that any populated block points at a real file.
+ * A YouTube video never comes through here: it is an entry's `videoId`, played by
+ * VideoFrame, so nothing third-party loads before a click.
  *
  * Neither element autoplays, both expose native controls, and both carry
  * `preload="none"` so a media record costs nothing until a reader asks for it.
  */
 export default function MediaPlayer({
   media,
-  title,
 }: {
   media: NewsroomMedia | undefined;
-  title: string;
 }) {
   if (!media) return null;
 
@@ -27,19 +26,7 @@ export default function MediaPlayer({
       className="rounded-xl border overflow-hidden m-0"
       style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
     >
-      {media.delivery === "embed" ? (
-        <div style={{ aspectRatio: media.kind === "video" ? "16 / 9" : undefined }}>
-          <iframe
-            src={media.src}
-            title={title}
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="w-full border-0"
-            style={{ height: media.kind === "video" ? "100%" : 160, display: "block" }}
-          />
-        </div>
-      ) : media.kind === "video" ? (
+      {media.kind === "video" ? (
         <video
           controls
           preload="none"
