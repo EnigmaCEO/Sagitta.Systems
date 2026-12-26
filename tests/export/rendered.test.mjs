@@ -343,7 +343,7 @@ describe("homepage as a promotional front page", () => {
     const home = page("/");
     assert.match(home.html, /Snapshot as of/, "a point-in-time figure is presented as live");
     // The static fallback; the browser replaces it with the live count from SCE.
-    assert.ok(home.html.includes("2,080"), "the dated Continuity Engine snapshot is not published");
+    assert.ok(home.html.includes("1,070"), "the dated Continuity Engine snapshot is not published");
   });
 
   it("publishes the Radar rollup at a threshold, undated and never to the digit", () => {

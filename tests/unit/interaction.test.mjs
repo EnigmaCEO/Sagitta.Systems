@@ -541,8 +541,8 @@ describe("promotion model", () => {
 
     const incidents = content.getPromotion("sce-incidents-tracked");
     assert.equal(incidents.signal.reading, "snapshot");
-    // Re-read from SCE on 2026-11-17; the dated value is the static fallback.
-    assert.equal(incidents.signal.asOf, "2026-11-17");
+    // Re-read from SCE on 2026-12-26; the dated value is the static fallback.
+    assert.equal(incidents.signal.asOf, "2026-12-26");
     // Replaced in the browser by the live count from SCE.
     assert.equal(
       incidents.signal.live?.endpoint,
