@@ -43,6 +43,14 @@ export const healthChecksBySystem: Record<string, HealthCheck[]> = {
   "sagitta-continuity-engine": [
     site("sce", "sce.sagitta.systems"),
     { id: "sce:api", kind: "service", label: "SCE API", url: SCE_API },
+    {
+      // 503 when the nightly Case Library update was missed, or a source has
+      // failed two nights running; the page shows the reason it gives.
+      id: "sce:sources",
+      kind: "service",
+      label: "Case Library sources",
+      url: `${SCE_API}/sources`,
+    },
   ],
   "sagitta-defense": [
     site("defense", "defense.sagitta.systems"),

@@ -372,7 +372,7 @@ export const pressStatistics: PressStatistic[] = [
   {
     id: "sce-incidents-tracked",
     metric: "Critical incidents tracked by SCE",
-    value: "1,070",
+    value: "1,173",
     scope:
       "Critical incidents in the Sagitta Continuity Engine's tracked set, read live from SCE (the same figure the Defense service page shows). A Sagitta-published figure, not an independently audited one.",
     source: {
@@ -384,7 +384,7 @@ export const pressStatistics: PressStatistic[] = [
       status: "verified",
       source: "https://defense.sagitta.systems",
       lastVerifiedAt: "2026-12-26",
-      note: "Re-read 2026-11-17 from SCE /advisories/overview after the full De.Fi REKT backfill: 2,080 (1,036 on 2026-11-15; 801 on 2026-07-29). Re-read 2026-12-26: 1,070 (2,168 the day before), after SCE began setting De.Fi incident severity from the recorded loss instead of the category. Updates live in the browser.",
+      note: "Re-read 2026-11-17 from SCE /advisories/overview after the full De.Fi REKT backfill: 2,080 (1,036 on 2026-11-15; 801 on 2026-07-29). Re-read 2026-12-26: 1,070 (2,168 the day before), after SCE began setting De.Fi incident severity from the recorded loss instead of the category; 1,173 later that day, after eight weeks of missed GitHub advisories were added. Updates live in the browser.",
     },
     live: {
       endpoint: "https://continuityengineserver.fly.dev/advisories/overview",

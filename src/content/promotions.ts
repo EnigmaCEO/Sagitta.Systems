@@ -567,7 +567,7 @@ export const promotions: PromotionRecord[] = [
     sourceName: "defense.sagitta.systems",
     signal: {
       metric: "Critical incidents in the tracked set",
-      value: "1,070",
+      value: "1,173",
       reading: "snapshot",
       asOf: "2026-12-26",
       snapshot: true,
@@ -592,7 +592,7 @@ export const promotions: PromotionRecord[] = [
     verification: {
       ...verifiedNov17(
       "https://continuityengineserver.fly.dev/advisories/overview",
-      "A Sagitta-published figure from SCE (critical_advisories on /advisories/overview, the same feed the Defense service page reads), not an independently audited one. Shipped as a dated snapshot and replaced in the browser by the live count. Re-read 2026-11-17 after the full De.Fi REKT backfill: 2,080 (1,036 on 2026-11-15; 801 on 2026-07-29). Re-read 2026-12-26: 1,070 (2,168 the day before), after SCE began setting De.Fi incident severity from the recorded loss instead of the category.",
+      "A Sagitta-published figure from SCE (critical_advisories on /advisories/overview, the same feed the Defense service page reads), not an independently audited one. Shipped as a dated snapshot and replaced in the browser by the live count. Re-read 2026-11-17 after the full De.Fi REKT backfill: 2,080 (1,036 on 2026-11-15; 801 on 2026-07-29). Re-read 2026-12-26: 1,070 (2,168 the day before), after SCE began setting De.Fi incident severity from the recorded loss instead of the category; 1,173 later that day, after eight weeks of missed GitHub advisories were added.",
     ),
       lastVerifiedAt: "2026-12-26",
     },
