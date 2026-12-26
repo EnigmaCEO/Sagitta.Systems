@@ -33,7 +33,7 @@ export const HEALTH_REFRESH_MS = 60_000;
 export const HEALTH_COLD_START_TIMEOUT_MS = 20_000;
 
 const SCE_API = "https://continuityengineserver.fly.dev/health";
-const SELUN_BACKEND = "https://selunagent-staging.fly.dev";
+const SELUN_BACKEND = "https://selunagent.fly.dev";
 
 function site(slug: string, host: string): HealthCheck {
   return { id: `${slug}:site`, kind: "site", label: host, url: `https://${host}/` };
@@ -64,7 +64,7 @@ export const healthChecksBySystem: Record<string, HealthCheck[]> = {
     },
   ],
   // selun.sagitta.systems proxies to the backend named in its Vercel
-  // SELUN_BACKEND_URL, currently selunagent-staging. Check the one it uses.
+  // SELUN_BACKEND_URL, currently selunagent. Check the one it uses.
   selun: [
     site("selun", "selun.sagitta.systems"),
     { id: "selun:backend", kind: "service", label: "Selun backend", url: `${SELUN_BACKEND}/health` },
