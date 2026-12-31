@@ -80,6 +80,111 @@ export const mediaTypes: MediaType[] = [
 ];
 
 export const newsroomEntries: NewsroomEntry[] = [
+  // Radar Report — 001, the first weekly report.
+  {
+    slug: "is-your-protocol-using-the-wrong-price",
+    title: "Is Your Protocol Using the Wrong Price?",
+    summary: "On December 17, Chainlink's ETH feed on Ethereum was $25.75 below CoinMarketCap. On $1 million of ETH, that is about $17,300. Here is what that means, and three checks that tell you if your protocol is exposed.",
+    publishedAt: "2026-12-31",
+    updatedAt: null,
+    desk: "radar-report",
+    mediaType: "Report",
+    author: "Sagitta Systems",
+    seriesLabel: "Radar Report 001",
+    videoId: "radar-report-001",
+    systemSlug: "sagitta-radar",
+    body: [
+      "On December 17 at 14:56 UTC, ETH was $1,486.64 on CoinMarketCap. In the same Radar check, Chainlink's ETH/USD feed on Ethereum said $1,460.89. A contract reading that feed was using a price $25.75 lower.",
+      "On $1 million of ETH at the market price, that is about $17,300. For a lending protocol, it is collateral that does not get counted. A borrower close to the limit could be liquidated at a price the wider market was not showing.",
+      {
+        kind: "heading",
+        text: "Was the price wrong?"
+      },
+      "Not always. A price feed does not update on every trade. It updates when the price has moved by a set amount, or when enough time has passed. Chainlink lists that amount as [0.15% for ETH on Base](https://docs.chain.link/data-feeds/price-feeds/addresses?network=base&search=ETH+%2F+USD&showDetails=true) and [0.5% on Ethereum](https://docs.chain.link/data-feeds/price-feeds/addresses?network=ethereum&search=ETH+%2F+USD&showDetails=true). Some distance from the live market is expected, and how much depends on the chain.",
+      "That is why Radar sets a separate limit for each feed. All three ETH feeds crossed theirs in the same check:",
+      {
+        kind: "table",
+        caption: "Was the price wrong?: Chainlink ETH/USD feed, Feed price, CoinMarketCap price, Gap, Radar critical line, Per $1 million of ETH",
+        columns: [
+          "Chainlink ETH/USD feed",
+          "Feed price",
+          "CoinMarketCap price",
+          "Gap",
+          "Radar critical line",
+          "Per $1 million of ETH"
+        ],
+        rows: [
+          [
+            "[Arbitrum](https://radar.sagitta.systems/alerts/RADAR-20261217-3BA7AAF6)",
+            "$1,481.35",
+            "$1,486.64",
+            "36 bps",
+            "15 bps",
+            "$3,600"
+          ],
+          [
+            "[Base](https://radar.sagitta.systems/alerts/RADAR-20261217-6CBE43C9)",
+            "$1,479.31",
+            "$1,486.64",
+            "49 bps",
+            "45 bps",
+            "$4,900"
+          ],
+          [
+            "[Ethereum](https://radar.sagitta.systems/alerts/RADAR-20261217-4459C2F1)",
+            "$1,460.89",
+            "$1,486.64",
+            "175 bps",
+            "150 bps",
+            "$17,300"
+          ]
+        ],
+        numericColumns: [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "One basis point (bps) is one hundredth of a percent. Ethereum had the widest gap. Arbitrum was furthest past its own line, at 2.4 times the limit. The same 36 bps gap would not have been critical on Base or Ethereum.",
+      {
+        kind: "heading",
+        text: "How to know if you are exposed"
+      },
+      "An alert tells you what happened to the feed. It cannot tell you what your protocol did with the price. Three answers can:",
+      {
+        kind: "numbered-list",
+        items: [
+          "Which feed do your contracts read, and on which chain?",
+          "How far can that price drift before a liquidation, mint or redemption goes wrong?",
+          "Who is authorized to act when it does?"
+        ]
+      },
+      "Set your alert below that breaking point, not at a number copied from another chain. If you cannot answer all three, you do not know whether your protocol is using the wrong price.",
+      {
+        kind: "heading",
+        text: "The week in numbers"
+      },
+      "From December 17 through December 23, Radar opened and resolved 155 public price-feed alerts. Thirteen were critical. ETH accounted for 148 of them, with 73 on Arbitrum, 63 on Base and 12 on Ethereum. The other seven were BTC on Ethereum.",
+      "One critical alert from that week was of a different kind, and it was still active on December 25. On December 22, Radar flagged a [probable withdrawal of liquidity](https://radar.sagitta.systems/alerts/RADAR-20261222-C70D83A8) from the Uniswap v3 wstETH/WETH 0.01% pool on Ethereum. Active depth was down 92.9%.",
+      "The three December 17 alerts had cleared when Radar recorded them again 15 minutes later.",
+      {
+        kind: "note",
+        text: "Radar compares each Chainlink feed with CoinMarketCap's aggregated price and measures the gap against the midpoint of the two. A gap shows disagreement between the two sources. It does not show which one is right. Dollar figures are rounded and measured against the CoinMarketCap price. This report is information, not financial advice."
+      }
+    ],
+    featured: false,
+    verification: {
+      status: "verified",
+      source: "https://radar.sagitta.systems/api/public/desk-digest · https://docs.chain.link/data-feeds/price-feeds/addresses?network=base&search=ETH+%2F+USD&showDetails=true · https://docs.chain.link/data-feeds/price-feeds/addresses?network=ethereum&search=ETH+%2F+USD&showDetails=true · https://radar.sagitta.systems/alerts/RADAR-20261217-3BA7AAF6 · https://radar.sagitta.systems/alerts/RADAR-20261217-6CBE43C9 · https://radar.sagitta.systems/alerts/RADAR-20261217-4459C2F1 · https://radar.sagitta.systems/alerts/RADAR-20261222-C70D83A8",
+      lastVerifiedAt: "2026-12-31",
+      note: "Figures cover 2026-12-17T00:00:00.000Z to 2026-12-24T00:00:00.000Z, from the digest generated 2026-12-25T06:04:22.675Z. The digest address always serves the latest week. Gap in bps is measured against the midpoint of the two prices."
+    },
+    publicationState: "published",
+    visibility: "public"
+  },
+
   // SCE Wire — Research Note 001, the first SCE authority report.
   {
     slug: "the-authority-gap",
@@ -296,7 +401,7 @@ export const newsroomEntries: NewsroomEntry[] = [
     visibility: "public",
   },
 
-  // ── AAA / Policy Notes — four published research notes ─────────────────────
+  // ── Autonomous Allocation Agent — four published research notes ─────────────────────
   {
     slug: "scenario-governance-in-on-chain-markets",
     title: "Scenario Governance in On-Chain Markets",

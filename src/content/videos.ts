@@ -34,6 +34,36 @@ import type { VideoRecord } from "./types";
 
 export const videos: VideoRecord[] = [
   {
+    id: "radar-report-001",
+    title: "Is Your Protocol Using the Wrong Price?",
+    standfirst: "Radar Report 001",
+    description:
+      "On December 17, Chainlink's ETH feed on Ethereum was $25.75 below CoinMarketCap. On $1 million of ETH, that is about $17,300. What that means, and three checks that tell you if your protocol is exposed.",
+    systemSlug: "sagitta-radar",
+    classification: "Report",
+    provider: "youtube",
+    providerVideoId: "NSzcwtwMIIY",
+    sourceUrl: "https://www.youtube.com/watch?v=NSzcwtwMIIY",
+    shortUrl: "https://www.youtube.com/shorts/SzDVPiMXmL0",
+    channelName: "Sagitta Systems",
+    listing: "public",
+    duration: "1:33",
+    publishedAt: "2026-12-31",
+    poster: {
+      src: "/watch/radar-report-001.jpg",
+      alt: "Thumbnail of Radar Report 001: a cracked golden Ethereum crystal chained to a truck, with the words It looked fine.",
+    },
+    verification: {
+      status: "verified",
+      source: "https://www.youtube.com/watch?v=NSzcwtwMIIY (address supplied by the owner, 2026-12-31)",
+      lastVerifiedAt: "2026-12-31",
+      note:
+        "Scheduled on YouTube to become public on 2026-12-31. Title, runtime and poster are from the uploaded files; the video page could not be read before that time.",
+    },
+    publicationState: "published",
+    visibility: "public",
+  },
+  {
     id: "selun-ai-2026",
     title: "Selun AI - PayPal Hackathon",
     standfirst: "Onchain intelligence, one question away",

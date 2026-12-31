@@ -171,6 +171,14 @@ export default async function NewsroomEntryPage({ params }: Params) {
                 <p className="text-xs mt-3" style={{ color: "var(--text-tertiary)" }}>
                   {articleVideo.duration} · Plays here. Nothing loads from YouTube until you press
                   play.
+                  {articleVideo.shortUrl ? (
+                    <>
+                      {" "}
+                      <a href={articleVideo.shortUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                        Watch the Short on YouTube
+                      </a>
+                    </>
+                  ) : null}
                 </p>
               </div>
             ) : entry.media ? (
@@ -423,12 +431,15 @@ function ArticleBody({ blocks, accent }: { blocks: NewsroomBodyBlock[]; accent: 
   );
 }
 
+/** Cells that hold a sentence wrap; figures and names stay on one line. */
+const isSentence = (cell: string) => cell.replace(/\]\([^)]*\)/g, "").length > 30;
+
 function ArticleTable({ table }: { table: NewsroomBodyTable }) {
   const numeric = new Set(table.numericColumns ?? []);
 
   return (
-    <div className="overflow-x-auto mb-6 rounded-lg border" style={{ borderColor: "var(--border)" }}>
-      <table className="w-full min-w-[38rem] border-collapse text-xs md:text-sm">
+    <div className="relative overflow-x-auto mb-6 rounded-lg border" style={{ borderColor: "var(--border)" }}>
+      <table className={`w-full border-collapse text-xs md:text-sm ${table.columns.length > 5 && !table.rows.flat().some(isSentence) ? "min-w-[38rem]" : ""}`}>
         <caption className="visually-hidden">{table.caption}</caption>
         <thead style={{ backgroundColor: "var(--surface-2)" }}>
           <tr>
@@ -459,7 +470,7 @@ function ArticleTable({ table }: { table: NewsroomBodyTable }) {
                     <Cell
                       key={`${columnIndex}-${cell}`}
                       {...(columnIndex === 0 ? { scope: "row" as const } : {})}
-                      className={`px-3 py-2 border-b whitespace-nowrap ${
+                      className={`px-3 py-2 border-b ${isSentence(cell) ? "min-w-[12rem]" : "whitespace-nowrap"} ${
                         numeric.has(columnIndex) ? "text-right font-mono" : "text-left"
                       }`}
                       style={{

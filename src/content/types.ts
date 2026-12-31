@@ -470,6 +470,8 @@ export interface VideoRecord extends RecordBase {
   providerVideoId: string;
   /** The video's own page on the provider. */
   sourceUrl: string;
+  /** The short vertical cut, when there is one. Linked beneath the player. */
+  shortUrl?: string;
   /** The account the video is published on, as the provider returns it. */
   channelName: string;
   listing: VideoListing;

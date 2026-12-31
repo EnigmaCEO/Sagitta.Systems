@@ -19,7 +19,7 @@ export const desks: EditorialDesk[] = [
   },
   {
     id: "policy-notes",
-    name: "AAA / Policy Notes",
+    name: "Autonomous Allocation Agent",
     summary:
       "Research on allocation policy, decision theory, system architecture, and regime modelling.",
     systemSlug: "aaa",
