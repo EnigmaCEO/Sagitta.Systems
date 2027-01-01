@@ -34,6 +34,36 @@ import type { VideoRecord } from "./types";
 
 export const videos: VideoRecord[] = [
   {
+    id: "defense-review-001",
+    title: "What Happens When a Protocol Can't Pause a Vulnerable Contract?",
+    standfirst: "Defense Review 001",
+    description:
+      "Evernode is shutting down its network after an attacker drained its registry contract for almost four hours. The contract had no pause, and changing it takes a vote of more than five days. What happened, and three things to check in your own protocol.",
+    systemSlug: "sagitta-defense",
+    classification: "Report",
+    provider: "youtube",
+    providerVideoId: "d_xI3ILRisY",
+    sourceUrl: "https://www.youtube.com/watch?v=d_xI3ILRisY",
+    shortUrl: "https://www.youtube.com/shorts/fWlYSIHjess",
+    channelName: "Sagitta Systems",
+    listing: "public",
+    duration: "1:30",
+    publishedAt: "2027-01-01",
+    poster: {
+      src: "/watch/defense-review-001.jpg",
+      alt: "Thumbnail of Defense Review 001, Evernode Exploit: a cracked golden switch plate with its switch broken off, with the words No off switch.",
+    },
+    verification: {
+      status: "verified",
+      source: "https://www.youtube.com/watch?v=d_xI3ILRisY (address supplied by the owner, 2027-01-01)",
+      lastVerifiedAt: "2027-01-01",
+      note:
+        "Not yet public on YouTube when this record was added on 2027-01-01. Title, runtime and poster are from the uploaded files; the video page could not be read before that time.",
+    },
+    publicationState: "published",
+    visibility: "public",
+  },
+  {
     id: "radar-report-001",
     title: "Is Your Protocol Using the Wrong Price?",
     standfirst: "Radar Report 001",

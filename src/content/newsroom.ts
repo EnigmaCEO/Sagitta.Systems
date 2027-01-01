@@ -80,6 +80,108 @@ export const mediaTypes: MediaType[] = [
 ];
 
 export const newsroomEntries: NewsroomEntry[] = [
+  // Defense Review — 001, the first weekly review.
+  {
+    slug: "what-happens-when-a-protocol-cant-pause-a-vulnerable-contract",
+    title: "What Happens When a Protocol Can't Pause a Vulnerable Contract?",
+    summary: "Evernode is shutting down its network after an attacker drained its registry contract for almost four hours. The contract had no pause, and changing it takes a vote of more than five days. Here is what happened, and three things to check in your own protocol.",
+    publishedAt: "2027-01-01",
+    updatedAt: null,
+    desk: "defense-review",
+    mediaType: "Report",
+    author: "Sagitta Systems",
+    seriesLabel: "Defense Review 001",
+    videoId: "defense-review-001",
+    systemSlug: "sagitta-defense",
+    body: [
+      "On December 23, 2026, Evernode said it would shut down its network and start again. Attackers had been draining it since at least December 22, and its contracts had no off switch.",
+      "Evernode is a network where independent servers rent out computing power. It runs on Xahau, a chain in the XRP Ledger ecosystem. \"The current iteration of Evernode is too compromised to save,\" the team said, [as quoted by ICOBench](https://icobench.com/news/evernode-shutdown-hack-relaunch/).",
+      {
+        kind: "heading",
+        text: "What happened"
+      },
+      {
+        kind: "table",
+        caption: "What happened: When (UTC), What happened",
+        columns: [
+          "When (UTC)",
+          "What happened"
+        ],
+        rows: [
+          [
+            "By 04:49, December 23",
+            "Attackers with stolen keys had drained [2,049 host accounts](https://coinstats.app/news/eb854fe137d65e24a782ad20965aaddbd674dd71f23dcb13d5a7ad1a175a61e8_Evernode-closes-its-network-to-relaunch-after-a-268M-EVR-registry-drain/)"
+          ],
+          [
+            "17:57 to 21:55, December 23",
+            "The registry contract paid out [about 2.68 million EVR](https://coinstats.app/news/eb854fe137d65e24a782ad20965aaddbd674dd71f23dcb13d5a7ad1a175a61e8_Evernode-closes-its-network-to-relaunch-after-a-268M-EVR-registry-drain/) to the attacker"
+          ],
+          [
+            "Later, December 23",
+            "Evernode announced a shutdown and a relaunch"
+          ]
+        ]
+      },
+      "At the last quoted price, those 2.68 million EVR were worth about $240,000 on paper. EVR has barely traded since, so that is a rough guide and not a market value.",
+      {
+        kind: "heading",
+        text: "Why nobody stopped it"
+      },
+      "\"The hooks have no pause function,\" [Evernode wrote](https://icobench.com/news/evernode-shutdown-hack-relaunch/). Hooks are what Xahau calls its smart contracts. Only a governance vote can change them, and that vote takes more than five days. The registry payout took less than four hours.",
+      "Then the attacker used the vote as well. They filed a proposal called \"everdrain\" that would [move the remaining EVR into their own account](https://coinedition.com/evernode-to-shut-down-current-network-and-issue-new-token-after-exploit/). Evernode asked honest hosts to stay online and vote against it. Evernode's governance feed marked the proposal [rejected on December 24](https://gazewire.com/technology-innovation/evernode-plans-shutdown-after-host-key-theft-pre-attack-evr-snapshot).",
+      {
+        kind: "heading",
+        text: "Is having no pause a mistake?"
+      },
+      "Not always. A contract nobody can freeze protects its users from whoever would hold that power. The cost is that nobody can freeze it in an emergency either. It becomes a problem when there is no other plan.",
+      "We call this [the authority gap](/newsroom/the-authority-gap): the distance between what an emergency needs and what a protocol is allowed to do.",
+      {
+        kind: "heading",
+        text: "Can you get the money back?"
+      },
+      "Don't plan on it. Our case library holds 221 code and logic exploits. [Only 22 have any record of money returned](https://sce.sagitta.systems/research/note-001). By value, 17.1% came back. When attackers get in through stolen keys or access, it is 5.1%.",
+      {
+        kind: "heading",
+        text: "What to check in your protocol"
+      },
+      {
+        kind: "numbered-list",
+        items: [
+          "Which contracts can be paused, and which cannot?",
+          "Who can pause them, and how long does it take to get the signatures?",
+          "For everything that cannot be paused, what can you shut off around it? That can mean ending rewards, stopping routes, warning users and having a replacement ready."
+        ]
+      },
+      "These are questions a [Sagitta Defense Review](https://defense.sagitta.systems) asks. It maps who can pause what, how governance and timelocks slow a response, and whether an emergency plan is written down.",
+      "It is not a code audit. It would not have found the weakness in Evernode's registry or stopped the stolen keys, and it covers EVM chains today, not Xahau. It looks at what your team can do once something has already gone wrong.",
+      "Our earlier [mini-review](/defense/reviews/cve-2023-39363) walks through that response step by step for a pool that cannot be paused.",
+      {
+        kind: "heading",
+        text: "So what happens when you can't pause?"
+      },
+      "You wait for a vote while the money leaves. And you may have to start over.",
+      {
+        kind: "heading",
+        text: "If you hold EVR"
+      },
+      "Evernode has told people not to buy EVR. On December 31 it repeated that there is [no claim site, swap or migration](https://x.com/EvernodeXRPL/status/2138456771694141573), so treat any offer of one as a scam.",
+      "It has also reported the attack to law enforcement in Australia, and asks anyone who lost funds or keys to report it to their own police or cybercrime agency.",
+      {
+        kind: "note",
+        text: "This report uses public statements and reporting available on December 31, 2026. Evernode is not a Sagitta client, and we did not review its contracts. The incident is still developing, and Evernode says it will publish a complete analysis. This is information, not financial advice or security advice for a specific protocol."
+      }
+    ],
+    featured: false,
+    verification: {
+      status: "verified",
+      source: "https://icobench.com/news/evernode-shutdown-hack-relaunch/ · https://coinstats.app/news/eb854fe137d65e24a782ad20965aaddbd674dd71f23dcb13d5a7ad1a175a61e8_Evernode-closes-its-network-to-relaunch-after-a-268M-EVR-registry-drain/ · https://coinedition.com/evernode-to-shut-down-current-network-and-issue-new-token-after-exploit/ · https://gazewire.com/technology-innovation/evernode-plans-shutdown-after-host-key-theft-pre-attack-evr-snapshot · https://sce.sagitta.systems/research/note-001 · https://defense.sagitta.systems · https://x.com/EvernodeXRPL/status/2138456771694141573",
+      lastVerifiedAt: "2026-12-31",
+      note: "Built from public statements and reporting read on 2026-12-25 and rechecked on 2026-12-31. Evernode's own words are quoted from ICOBench, because the original X post could not be opened. The attack dates and amounts are as reported by CoinStats/Cryptopolitan. The $240,000 figure is 2.68 million EVR at $0.0899, the CoinGecko price ICOBench quotes for 00:32 UTC on December 24. The everdrain vote result was added on 2026-12-31, as reported by GazeWire on 2026-12-24. The police report and the repeated no-claim-site warning are from Evernode's X post of 2026-12-31. Case library figures are from Research Note 001."
+    },
+    publicationState: "published",
+    visibility: "public"
+  },
+
   // Radar Report — 001, the first weekly report.
   {
     slug: "is-your-protocol-using-the-wrong-price",
