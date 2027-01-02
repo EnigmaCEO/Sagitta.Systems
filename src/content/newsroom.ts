@@ -80,6 +80,170 @@ export const mediaTypes: MediaType[] = [
 ];
 
 export const newsroomEntries: NewsroomEntry[] = [
+  // Sagitta Banking — 001, the first weekly report.
+  {
+    slug: "stablecoins-dont-replace-your-core-banking-system",
+    title: "Stablecoins Don't Replace Your Core Banking System",
+    summary: "Many people now save in digital dollars. How can your bank offer that and keep its core system? This episode follows one deposit out on a stablecoin rail and back, and shows what to add in between.",
+    publishedAt: "2027-01-02",
+    updatedAt: null,
+    desk: "banking",
+    mediaType: "Report",
+    author: "Sagitta Systems",
+    seriesLabel: "Sagitta Banking 001",
+    videoId: "banking-001",
+    systemSlug: "sagitta-banking",
+    body: [
+      "Many people now save in digital dollars. Your bank could be where they do it.",
+      "In a 2026 survey of online adults, more people in Kenya and Nigeria had saved in stablecoins than in a dollar bank account or cash.",
+      {
+        kind: "table",
+        caption: "Have saved in, Kenya, Nigeria",
+        columns: [
+          "Have saved in",
+          "Kenya",
+          "Nigeria"
+        ],
+        rows: [
+          [
+            "Stablecoins",
+            "28%",
+            "41%"
+          ],
+          [
+            "Dollar bank account or cash",
+            "20%",
+            "23%"
+          ]
+        ],
+        numericColumns: [
+          1,
+          2
+        ]
+      },
+      "The figures are from [Opera's State of the Mobile Web: Africa 2026](https://blogs.opera.com/mobile/wp-content/uploads/sites/4/2026/12/SMW_Africa_2026.pdf). It asked 1,000 online adults in each country, and the figures describe that group. Opera also runs a stablecoin wallet, MiniPay.",
+      "If your bank wants to offer a product like this, here is the good news: you can keep your core system.",
+      {
+        kind: "heading",
+        text: "What your core does"
+      },
+      "Your core banking system knows who the customer is, what they own and what you promised them. A stablecoin has one job: it moves value from one place to another. It is a rail.",
+      {
+        kind: "heading",
+        text: "Follow one deposit"
+      },
+      "A customer makes a 90-day deposit. Suppose the bank uses a stablecoin rail behind the product.",
+      {
+        kind: "table",
+        caption: "Follow one deposit: Step, Who does it",
+        columns: [
+          "Step",
+          "Who does it"
+        ],
+        rows: [
+          [
+            "Open the account and set the terms",
+            "Core"
+          ],
+          [
+            "Check the customer and the amount against your limits",
+            "Open"
+          ],
+          [
+            "Send the value out",
+            "Rail"
+          ],
+          [
+            "Track it while it is away",
+            "Open"
+          ],
+          [
+            "Bring it back at the end",
+            "Rail"
+          ],
+          [
+            "Credit the customer",
+            "Core"
+          ]
+        ]
+      },
+      "Your bank already handles the first and last steps. The open steps are where a good product is made.",
+      {
+        kind: "heading",
+        text: "Who is in charge of the trip?"
+      },
+      "Suppose a transfer is delayed, or the amount that returns is different from the amount that left. The customer calls and asks where the money is. Someone needs the answer ready: where it is, who approved it, and when it lands.",
+      {
+        kind: "heading",
+        text: "Add a control layer"
+      },
+      "A control layer governs the space between the core and the rail.",
+      {
+        kind: "table",
+        caption: "Add a control layer: Question, Rail alone, With a control layer",
+        columns: [
+          "Question",
+          "Rail alone",
+          "With a control layer"
+        ],
+        rows: [
+          [
+            "Who can approve it?",
+            "Your team sorts it out",
+            "Your limits and approvals, applied first"
+          ],
+          [
+            "What does the customer see?",
+            "Only what your team finds out",
+            "A clear status at every step"
+          ],
+          [
+            "Does it match your core?",
+            "Your team matches it by hand",
+            "A record for every step"
+          ]
+        ]
+      },
+      {
+        kind: "heading",
+        text: "Three questions for any provider"
+      },
+      {
+        kind: "numbered-list",
+        items: [
+          "Who can approve a movement, and what is the limit?",
+          "What does the customer see while the money is away?",
+          "Can your team match every movement to an entry in the core?"
+        ]
+      },
+      "Rules differ by country, so ask a fourth question at home: what does your regulator allow? In the United States, for example, the GENIUS Act takes effect on January 18, 2027.",
+      {
+        kind: "heading",
+        text: "What we are building"
+      },
+      "[Sagitta Banking](https://banking.sagitta.systems) is a control layer for that space. The bank sets the rules: which customers, how much, which routes and who approves. Each step returns a record that the core can match. The bank keeps its customers, its accounts and its ledger.",
+      "It is in development today. The first version is being built as an add-on for banks that run Apache Fineract, starting with a term deposit. Your bank remains the bank. As designed, it sends approved funds to Sagitta, which invests them within limits the bank sets. Investments can lose money.",
+      {
+        kind: "heading",
+        text: "So what happens to your core?"
+      },
+      "It stays right where it is. The core keeps the promise. The rail moves the money. The control layer governs the trip between them.",
+      "If your bank runs on Fineract, or you install it for banks, [request a briefing](https://banking.sagitta.systems/#briefing) and help shape the first version.",
+      {
+        kind: "note",
+        text: "This article is information, not legal, regulatory or financial advice. Apache Fineract is named only as an integration target."
+      }
+    ],
+    featured: false,
+    verification: {
+      status: "verified",
+      source: "https://blogs.opera.com/mobile/wp-content/uploads/sites/4/2026/12/SMW_Africa_2026.pdf · https://banking.sagitta.systems · https://banking.sagitta.systems/#briefing",
+      lastVerifiedAt: "2027-01-01",
+      note: "Survey figures read on December 26, 2026 in Opera's State of the Mobile Web: Africa 2026, page 32: online panel by Pollfish, 1,000 adults aged 18 to 64 in each country, not nationally representative. GENIUS Act date read in the FDIC final rule, Federal Register, December 14, 2026 (91 FR 82356). Sagitta Banking status checked against banking.sagitta.systems on December 26, 2026. All of these were rechecked on January 1, 2027."
+    },
+    publicationState: "published",
+    visibility: "public"
+  },
   // Defense Review — 001, the first weekly review.
   {
     slug: "what-happens-when-a-protocol-cant-pause-a-vulnerable-contract",
@@ -1167,7 +1331,6 @@ export const newsroomEntries: NewsroomEntry[] = [
     mediaType: "System Update",
     author: "Sagitta Systems",
     systemSlug: "sagitta-protocol",
-    relatedSystems: ["sagitta-banking"],
     externalUrl: "https://protocol.sagitta.systems",
     externalRole: "reference",
     externalLabel: "Open protocol.sagitta.systems",

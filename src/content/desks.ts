@@ -57,6 +57,16 @@ export const desks: EditorialDesk[] = [
     state: "active",
   },
   {
+    id: "banking",
+    name: "Sagitta Banking",
+    summary:
+      "Practical lessons for banks, lenders, and fintechs on offering digital dollar products alongside the core system they already run.",
+    systemSlug: "sagitta-banking",
+    cadence: "Weekly",
+    format: "Report",
+    state: "active",
+  },
+  {
     id: "sagitta-podcast",
     name: "Sagitta Podcast",
     summary: "Recorded conversations on continuity, allocation, and capital infrastructure.",

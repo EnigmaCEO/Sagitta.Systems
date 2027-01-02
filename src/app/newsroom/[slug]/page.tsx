@@ -436,6 +436,8 @@ const isSentence = (cell: string) => cell.replace(/\]\([^)]*\)/g, "").length > 3
 
 function ArticleTable({ table }: { table: NewsroomBodyTable }) {
   const numeric = new Set(table.numericColumns ?? []);
+  // Up to three columns fit a phone if the words wrap, so nothing hides off screen.
+  const wraps = table.columns.length <= 3;
 
   return (
     <div className="relative overflow-x-auto mb-6 rounded-lg border" style={{ borderColor: "var(--border)" }}>
@@ -470,7 +472,7 @@ function ArticleTable({ table }: { table: NewsroomBodyTable }) {
                     <Cell
                       key={`${columnIndex}-${cell}`}
                       {...(columnIndex === 0 ? { scope: "row" as const } : {})}
-                      className={`px-3 py-2 border-b ${isSentence(cell) ? "min-w-[12rem]" : "whitespace-nowrap"} ${
+                      className={`px-3 py-2 border-b ${wraps && !numeric.has(columnIndex) ? "" : isSentence(cell) ? "min-w-[12rem]" : "whitespace-nowrap"} ${
                         numeric.has(columnIndex) ? "text-right font-mono" : "text-left"
                       }`}
                       style={{

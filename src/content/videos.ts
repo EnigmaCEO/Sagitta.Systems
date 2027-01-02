@@ -34,6 +34,36 @@ import type { VideoRecord } from "./types";
 
 export const videos: VideoRecord[] = [
   {
+    id: "banking-001",
+    title: "Stablecoins Don't Replace Your Core Banking System",
+    standfirst: "Sagitta Banking 001",
+    description:
+      "Many people now save in digital dollars. How can your bank offer that and keep its core system? This episode follows one deposit out on a stablecoin rail and back, and shows what to add in between.",
+    systemSlug: "sagitta-banking",
+    classification: "Report",
+    provider: "youtube",
+    providerVideoId: "WadUIQs8-Ag",
+    sourceUrl: "https://www.youtube.com/watch?v=WadUIQs8-Ag",
+    shortUrl: "https://www.youtube.com/shorts/nAqKQnsLwWI",
+    channelName: "Sagitta Systems",
+    listing: "public",
+    duration: "1:57",
+    publishedAt: "2027-01-02",
+    poster: {
+      src: "/watch/banking-001.jpg",
+      alt: "Thumbnail of Sagitta Banking 001, Stablecoins for Banks: a large golden ledger standing beside a curved rail lit in blue, with the words Keep your ledger.",
+    },
+    verification: {
+      status: "verified",
+      source: "https://www.youtube.com/watch?v=WadUIQs8-Ag (address supplied by the owner, 2027-01-01)",
+      lastVerifiedAt: "2027-01-02",
+      note:
+        "Not yet public on YouTube when this record was added on 2027-01-02; the owner scheduled it for 10:00 that morning. Title, runtime and poster are from the uploaded files.",
+    },
+    publicationState: "published",
+    visibility: "public",
+  },
+  {
     id: "defense-review-001",
     title: "What Happens When a Protocol Can't Pause a Vulnerable Contract?",
     standfirst: "Defense Review 001",

@@ -643,6 +643,7 @@ export type DeskId =
   | "allocation-read"
   | "radar-report"
   | "defense-review"
+  | "banking"
   | "sagitta-podcast"
   | "words-from-the-architect"
   | "continuity-desk";
