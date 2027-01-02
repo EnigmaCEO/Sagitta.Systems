@@ -395,24 +395,6 @@ export const pressStatistics: PressStatistic[] = [
     visibility: "public",
   },
   {
-    id: "radar-monitored-value",
-    metric: "Aggregate exposure monitored by Sagitta Radar",
-    value: "$328.393M",
-    scope:
-      "A dated snapshot: $328.393M in aggregate exposure monitored at verification on 29 July 2026. Live coverage changes continuously — this figure is a point-in-time reading, not a standing claim. Cite it with the date attached, or re-read it from the product page.",
-    source: {
-      label: "radar.sagitta.systems",
-      href: "https://radar.sagitta.systems",
-      external: true,
-    },
-    verification: verified(
-      "https://radar.sagitta.systems",
-      "Point-in-time snapshot. Must always be published with its verification date; never as a current figure.",
-    ),
-    publicationState: "published",
-    visibility: "public",
-  },
-  {
     id: "radar-plans",
     metric: "Sagitta Radar subscription plans",
     value: "4 plans",
